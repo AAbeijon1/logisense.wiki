@@ -32,6 +32,12 @@ graph TD
     QRY --> MB
 ```
 
+## Architecture Diagrams
+
+![Arquitectura LogiSense](Arquitectura_LogiSense_-_Slide_1.png)
+
+![Arquitectura y Stack Tecnológico](Arquitectura_y_stack_tecnológico.png)
+
 ## Step-by-step flow
 
 1. **POS Transaction Simulator** sends a JSON payload via `POST /ingest` to the FastAPI ingest API (`:8000`).
