@@ -16,7 +16,11 @@ LogiSense ingests POS transactions through a FastAPI API, publishes them to Redi
 | [Data Resilience](Data-Resilience.md) | Watermarking, idempotency, exactly-once vs at-least-once, failure matrix. |
 | [AI Integration](AI-Integration.md) | How OpenRouter generates anomaly insights, the deterministic rule, and the NULL fallback. |
 | [Operations](Operations.md) | Runbook: how to start, run E2E validation, and troubleshoot common issues. |
-| [Roadmap](Roadmap.md) | Evolution plan from Nivel 2 to Nivel 5. |
+| [Roadmap](Roadmap.md) | Evolution plan from Nivel 1 to Nivel 5. |
+| [Nivel 2](Nivel-2.md) | Circuit Breaker distributed + Observability + Resilience Center (v2.0.0). |
+| [Circuit Breaker](Circuit-Breaker.md) | CLOSED/OPEN/HALF_OPEN states, Redis keys, transitions, env vars. |
+| [Observability](Observability.md) | Metrics, Streamlit dashboard, Redis health key, E2E tests. |
+| [Resilience Center](Resilience-Center.md) | Dashboard tab #5: global status, degraded transactions, cluster view. |
 
 ## Quick links
 

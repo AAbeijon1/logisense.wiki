@@ -12,12 +12,16 @@
 - Streamlit dashboard and Metabase BI.
 - Docker Compose orchestration (9 services).
 
-### Nivel 2 — Reliability
+### Nivel 2 ✅ — Reliability (publicado como v2.0.0)
 
-- **Circuit Breaker**: stop calling OpenRouter after N consecutive failures; resume after cooldown.
-- **DLQ (Dead Letter Queue)**: poison-pill messages that fail N times are moved to a separate stream for manual inspection.
-- **Multi-Model LLM routing**: fallback between OpenRouter models on rate limit or error.
-- **Stream compaction**: trim old stream entries to bound Redis memory usage.
+- **Circuit Breaker**: stop calling OpenRouter after N consecutive failures; resume after cooldown. States: CLOSED / OPEN / HALF_OPEN. State 100% in Redis.
+- **Observabilidad**: circuit state published to Redis (`logisense:health:circuit_breaker`) + Streamlit dashboard with @st.cache_data(ttl=3).
+- **Centro de Resiliencia**: frontend tab with global status badge, degraded transactions counter, cluster visualization.
+- **Escalabilidad horizontal**: 3 worker replicas sharing the same circuit breaker state in Redis.
+- **Tests E2E**: 4 tests covering circuit breaker, observability, distributed CB, and frontend resilience. All passing.
+
+_[DLQ, Multi-Model LLM routing, Stream compaction movidos a Nivel 3]_
+
 
 ### Nivel 3 — Distribution
 
