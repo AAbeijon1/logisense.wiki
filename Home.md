@@ -21,6 +21,10 @@ LogiSense ingests POS transactions through a FastAPI API, publishes them to Redi
 | [Circuit Breaker](Circuit-Breaker.md) | CLOSED/OPEN/HALF_OPEN states, Redis keys, transitions, env vars. |
 | [Observability](Observability.md) | Metrics, Streamlit dashboard, Redis health key, E2E tests. |
 | [Resilience Center](Resilience-Center.md) | Dashboard tab #5: global status, degraded transactions, cluster view. |
+| [Nivel 4](Nivel-4.md) | OpenTelemetry tracing + Prometheus metrics + Grafana MLOps dashboard (v4.0.0). |
+| [OpenTelemetry](OpenTelemetry.md) | Distributed tracing, Jaeger, OTel collector, structured JSON logging. |
+| [Prometheus](Prometheus.md) | GenAI metrics: tokens, cost, latency per LLM model. |
+| [Grafana](Grafana.md) | MLOps dashboard: cost, tokens/min, remediation rate, Jaeger link. |
 
 ## Quick links
 

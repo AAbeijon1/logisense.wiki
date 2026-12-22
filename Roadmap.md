@@ -29,11 +29,12 @@ _[DLQ, Multi-Model LLM routing, Stream compaction movidos a Nivel 3]_
 - **Distributed workers**: deploy consumers on separate hosts behind a load balancer.
 - **Stream sharding**: partition `transactions:raw` by store_id or region for parallel processing.
 
-### Nivel 4 — Observability
+### Nivel 4 ✅ — Observabilidad MLOps (publicado como v4.0.0)
 
-- **MLOps**: track anomaly rule performance, false positive/negative rates.
-- **OpenTelemetry**: distributed tracing across API → Stream → Worker → DB.
-- **Alerting**: PagerDuty/Slack alerts on stream lag, worker crashes, or DB replication delay.
+- **OpenTelemetry tracing**: distributed tracing with Jaeger + OTel collector across ingest → router → analyst → action → remediator. Structured JSON logging with trace_id/span_id correlation.
+- **Prometheus metrics**: GenAI metrics — `logisense_llm_tokens_total`, `logisense_llm_cost_usd`, `logisense_remediation_success_total`, `logisense_remediation_failed_total`. Semantic `gen_ai.client` spans.
+- **Grafana dashboard**: `logisense-ops` dashboard (UID) with 4 panels: cost USD, tokens/min by model, remediation success rate, Jaeger link. Provisioned datasources: Prometheus + Jaeger.
+- **Alerting via DLQ-Final**: messages that exhaust remediation attempts (2) are isolated to `transactions:dlq-final` for human alerting.
 
 ### Nivel 5 — Frontera
 
