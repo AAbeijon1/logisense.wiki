@@ -25,6 +25,10 @@ LogiSense ingests POS transactions through a FastAPI API, publishes them to Redi
 | [OpenTelemetry](OpenTelemetry.md) | Distributed tracing, Jaeger, OTel collector, structured JSON logging. |
 | [Prometheus](Prometheus.md) | GenAI metrics: tokens, cost, latency per LLM model. |
 | [Grafana](Grafana.md) | MLOps dashboard: cost, tokens/min, remediation rate, Jaeger link. |
+| [Nivel 5](Nivel-5.md) | LLM-as-a-Judge, K3s/KEDA auto-scaling, Edge Node store-and-forward (v5.0.0). |
+| [Evaluador LLM](Evaluator.md) | Asynchronous LLM-as-a-Judge, Pydantic validation, trace_id correlation. |
+| [Edge Node](Edge.md) | Store-and-Forward offline, SQLite WAL, zero external dependencies. |
+| [K3s + KEDA](K8s-Keda.md) | Lightweight K3s cluster, KEDA auto-scaling, graceful shutdown. |
 
 ## Quick links
 

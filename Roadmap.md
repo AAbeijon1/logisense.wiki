@@ -36,8 +36,9 @@ _[DLQ, Multi-Model LLM routing, Stream compaction movidos a Nivel 3]_
 - **Grafana dashboard**: `logisense-ops` dashboard (UID) with 4 panels: cost USD, tokens/min by model, remediation success rate, Jaeger link. Provisioned datasources: Prometheus + Jaeger.
 - **Alerting via DLQ-Final**: messages that exhaust remediation attempts (2) are isolated to `transactions:dlq-final` for human alerting.
 
-### Nivel 5 — Frontera
+### Nivel 5 ✅ — Edge + Multi-tenant + Auto-scaling (publicado como v5.0.0)
 
-- **Multi-tenant**: isolate data per retail chain with row-level security.
-- **Edge deployment**: run ingest API and workers on edge devices near stores.
-- **Auto-scaling**: Kubernetes HPA based on stream consumer lag.
+- **LLM-as-a-Judge**: asynchronous evaluator agent (`agent-evaluator`) that audits `agent-analyst` responses using Ollama `llama3:8b` (zero cost). Results persisted in `llm_evaluations` table with `trace_id` correlation for full observability.
+- **Edge Node store-and-forward**: `edge-api` FastAPI service with SQLite WAL local queue. Operates 100% offline, syncs asynchronously with center when connectivity restored. `source_node_id` propagates end-to-end.
+- **K3s + KEDA auto-scaling**: lightweight K3s cluster with KEDA ScaledObject based on Redis Streams pending entries. min 1, max 5 replicas. Graceful shutdown with SIGTERM handling and XACK before exit.
+- **Graceful shutdown**: `agent-analyst` and `agent-evaluator` handle SIGINT/SIGTERM, finish in-flight message, XACK before exit, close HTTP/Redis/PostgreSQL resources in `finally` block.
